@@ -181,7 +181,6 @@ Ice.plugins.mason = {
 
                 local cfg = Ice.lsp[lspconfig_mapping[client.name]]
                 if type(cfg) == "table" and type(cfg.setup) == "table" and type(cfg.setup.on_attach) == "function" then
-                    Ice.aaa = cfg.setup.on_attach
                     cfg.setup.on_attach(client, args.buf)
                 end
             end,

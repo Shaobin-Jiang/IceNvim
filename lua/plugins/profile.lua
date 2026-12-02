@@ -248,4 +248,5 @@ vim.api.nvim_create_user_command("IceUpdate", function()
             vim.notify("IceNvim update failed: " .. out.stderr, vim.log.levels.WARN)
         end
     end)
+    vim.api.nvim_exec_autocmds("User", { pattern = "IcePackUpdate" })
 end, { nargs = 0 })

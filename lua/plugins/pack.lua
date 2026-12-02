@@ -122,7 +122,7 @@ vim.api.nvim_create_autocmd("PackChanged", {
         vim.api.nvim_create_autocmd("User", {
             group = augroup,
             once = true,
-            pattern = "IcePackDone",
+            pattern = "IcePackUpdate",
             callback = function()
                 vim.notify("Running build script for " .. name)
                 if type(callback) == "function" then
@@ -291,10 +291,9 @@ vim.pack.add(specs, {
                 local mode = keymap.mode or "n"
                 local opts = {}
                 for k, v in pairs(keymap) do
-                    if type(k) == "number" or k == "mode" or k == "ft" then
-                        continue
+                    if not (type(k) == "number" or k == "mode" or k == "ft") then
+                        opts[k] = v
                     end
-                    opts[k] = v
                 end
                 if keymap.ft ~= nil then
                     keymap_group[#keymap_group + 1] = function()

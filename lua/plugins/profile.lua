@@ -109,7 +109,15 @@ local function profile()
                 elseif stale_days > 365 then
                     hl = "RainbowDelimiterRed"
                 end
-                plugin_state = { "    last updated " .. stale_days .. " days ago", hl = hl }
+                local line = "    last updated "
+                if stale_days == 0 then
+                    line = line .. "today"
+                elseif stale_days == 1 then
+                    line = line .. stale_days .. " day ago"
+                else
+                    line = line .. stale_days .. " days ago"
+                end
+                plugin_state = { line, hl = hl }
             end
             local line = { { "   ", hl = "RainbowDelimiterBlue" }, plugin, trigger_display }
             local filler_length = 60 - vim.fn.strdisplaywidth(line[1][1]) - vim.fn.strdisplaywidth(line[2])
@@ -134,7 +142,15 @@ local function profile()
                 elseif stale_days > 365 then
                     hl = "RainbowDelimiterRed"
                 end
-                plugin_state = { "    last updated " .. stale_days .. " days ago", hl = hl }
+                local line = "    last updated "
+                if stale_days == 0 then
+                    line = line .. "today"
+                elseif stale_days == 1 then
+                    line = line .. stale_days .. " day ago"
+                else
+                    line = line .. stale_days .. " days ago"
+                end
+                plugin_state = { line, hl = hl }
             end
 
             local line = { { "   ", hl = "RainbowDelimiterBlue" }, plugin }
